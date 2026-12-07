@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林晨 · 个人作品集</title>
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#11141c; --card:#161a23; --card-hover:#1b2029;
+    --border:#232935; --text:#e7eaf0; --muted:#9aa3b2;
+    --accent:#6d7cff; --accent2:#39d0c8;
+    --grad:linear-gradient(135deg,#6d7cff,#39d0c8);
+    --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,textarea{font-family:inherit}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(11,13,18,.72); border-bottom:1px solid var(--border);
+  }
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;height:64px;
+    display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px rgba(109,124,255,.7)}
+  nav.menu{display:flex;gap:6px}
+  nav.menu a{padding:8px 14px;border-radius:10px;color:var(--muted);font-size:15px;transition:.2s}
+  nav.menu a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  nav.menu a.active{color:#fff;background:rgba(109,124,255,.16)}
+
+  /* ---------- Layout ---------- */
+  main{max-width:1100px;margin:0 auto;padding:96px 24px 80px}
+  section{margin-bottom:96px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .sec-head .num{font-size:14px;font-weight:700;color:var(--accent2);letter-spacing:.1em}
+  .sec-head h2{font-size:30px;font-weight:800}
+  .sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+  /* ---------- Hero / Profile ---------- */
+  .hero{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+  .avatar-wrap{position:relative;flex-shrink:0}
+  .avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;
+    border:3px solid transparent;background:
+      linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--grad) border-box;
+    box-shadow:0 0 40px rgba(109,124,255,.25)}
+  .avatar-edit{position:absolute;right:-2px;bottom:-2px;width:38px;height:38px;border-radius:50%;
+    background:var(--grad);color:#fff;font-size:16px;display:grid;place-items:center;
+    box-shadow:var(--shadow);transition:.2s}
+  .avatar-edit:hover{transform:scale(1.08)}
+  .hero-info{flex:1;min-width:260px}
+  .hero-info h1{font-size:44px;font-weight:900;letter-spacing:.02em}
+  .hero-info .role{font-size:19px;color:var(--accent2);font-weight:600;margin-top:2px}
+  .hero-info .bio{color:var(--muted);margin-top:14px;max-width:560px;white-space:pre-wrap}
+  .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+    background:var(--card);border:1px solid var(--border);font-size:14px;color:var(--muted);transition:.2s}
+  .chip:hover{color:var(--text);border-color:var(--accent)}
+  .chip .ico{color:var(--accent2)}
+  .hero-actions{display:flex;gap:12px;margin-top:22px}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;
+    font-size:15px;font-weight:600;transition:.2s}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(109,124,255,.3)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(109,124,255,.42)}
+  .btn-ghost{background:var(--card);border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-sm{padding:8px 14px;font-size:13px;border-radius:10px}
+  .btn-danger{background:rgba(255,82,82,.12);border:1px solid rgba(255,82,82,.35);color:#ff7d7d}
+  .btn-danger:hover{background:rgba(255,82,82,.22)}
+
+  /* ---------- Experience ---------- */
+  .timeline{position:relative;padding-left:32px}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--accent),var(--accent2))}
+  .exp-item{position:relative;padding:0 0 34px}
+  .exp-item::before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent)}
+  .exp-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px 24px;transition:.2s}
+  .exp-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .exp-company{font-size:19px;font-weight:700}
+  .exp-role{color:var(--accent2);font-weight:600;margin-top:2px}
+  .exp-date{font-size:13px;color:var(--muted);background:var(--bg2);border:1px solid var(--border);
+    padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .exp-desc{color:var(--muted);margin-top:12px;white-space:pre-wrap}
+  .exp-actions{display:flex;gap:8px;margin-top:14px}
+  .badge-current{color:#7bffb2;border-color:rgba(123,255,178,.4)!important}
+
+  /* ---------- Gallery ---------- */
+  .upload-row{display:flex;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .work-card{position:relative;background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);overflow:hidden;transition:.25s;cursor:pointer}
+  .work-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow)}
+  .work-thumb{width:100%;height:200px;object-fit:cover;display:block;background:var(--bg2)}
+  .work-card video.work-thumb{background:#000}
+  .work-body{padding:14px 16px 16px}
+  .work-title{font-weight:700;font-size:15px}
+  .work-desc{color:var(--muted);font-size:13px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .work-actions{display:flex;gap:8px;margin-top:12px}
+  .work-actions .btn{flex:1;justify-content:center}
+  .empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;border:2px dashed var(--border);
+    border-radius:var(--radius);color:var(--muted)}
+  .empty-state .big{font-size:40px;margin-bottom:12px}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;
+    align-items:center;justify-content:center;flex-direction:column;padding:30px}
+  .lightbox.open{display:flex}
+  .lightbox img,.lightbox video{max-width:92vw;max-height:78vh;border-radius:10px;box-shadow:var(--shadow)}
+  .lb-caption{color:var(--muted);margin-top:16px;text-align:center;max-width:80%}
+  .lb-close{position:absolute;top:22px;right:26px;font-size:30px;color:#fff;opacity:.8}
+  .lb-close:hover{opacity:1}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:34px;color:#fff;opacity:.7;padding:14px}
+  .lb-nav:hover{opacity:1}
+  .lb-prev{left:8px}.lb-next{right:8px}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:520px;
+    max-height:88vh;overflow-y:auto;padding:28px;box-shadow:var(--shadow);animation:pop .22s ease}
+  @keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+  .modal h3{font-size:21px;font-weight:800;margin-bottom:20px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px;font-weight:600}
+  .field input,.field textarea{width:100%;padding:11px 14px;border-radius:11px;background:var(--card);
+    border:1px solid var(--border);color:var(--text);font-size:15px;outline:none;transition:.2s;resize:vertical}
+  .field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(109,124,255,.15)}
+  .field textarea{min-height:90px}
+  .modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+  .avatar-preview{margin-bottom:16px;text-align:center}
+  .avatar-preview img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--border)}
+
+  /* ---------- Toast ---------- */
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);z-index:120;
+    background:var(--card-hover);border:1px solid var(--border);color:var(--text);
+    padding:12px 22px;border-radius:12px;font-size:14px;box-shadow:var(--shadow);
+    opacity:0;transition:.3s;pointer-events:none;max-width:80vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px;border-top:1px solid var(--border)}
+  footer a{color:var(--accent2);cursor:pointer}
+  footer a:hover{text-decoration:underline}
+
+  @media (max-width:640px){
+    nav.menu a{padding:7px 10px;font-size:13px}
+    .hero-info h1{font-size:34px}
+    .hero{justify-content:center;text-align:center}
+    .contact,.hero-actions{justify-content:center}
+    main{padding:88px 16px 60px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>林晨 · 作品集</div>
+    <nav class="menu" id="menu">
+      <a href="#profile" data-sec="profile">个人信息</a>
+      <a href="#experience" data-sec="experience">工作履历</a>
+      <a href="#gallery" data-sec="gallery">图片作品</a>
+      <a href="#videos" data-sec="videos">视频作品</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 个人信息 -->
+  <section id="profile">
+    <div class="hero" id="profileRoot"></div>
+  </section>
+
+  <!-- 工作履历 -->
+  <section id="experience">
+    <div class="sec-head">
+      <span class="num">02</span><h2>工作履历</h2><span class="line"></span>
+    </div>
+    <div class="upload-row">
+      <button class="btn btn-primary btn-sm" id="addExpBtn">＋ 添加履历</button>
+    </div>
+    <div class="timeline" id="expRoot"></div>
+  </section>
+
+  <!-- 图片作品 -->
+  <section id="gallery">
+    <div class="sec-head">
+      <span class="num">03</span><h2>图片作品展示</h2><span class="line"></span>
+    </div>
+    <div class="upload-row">
+      <button class="btn btn-primary btn-sm" id="addImgBtn">📷 上传图片</button>
+      <span style="color:var(--muted);font-size:13px;align-self:center">可多选，或直接拖拽图片到下方区域</span>
+    </div>
+    <div class="grid" id="imgRoot"></div>
+  </section>
+
+  <!-- 视频作品 -->
+  <section id="videos">
+    <div class="sec-head">
+      <span class="num">04</span><h2>视频作品展示</h2><span class="line"></span>
+    </div>
+    <div class="upload-row">
+      <button class="btn btn-primary btn-sm" id="addVidBtn">🎬 上传视频</button>
+      <span style="color:var(--muted);font-size:13px;align-self:center">可多选，或直接拖拽视频到下方区域</span>
+    </div>
+    <div class="grid" id="vidRoot"></div>
+  </section>
+</main>
+
+<footer>
+  数据保存在本浏览器（IndexedDB）中，更换浏览器或清理数据会丢失 ·
+  <a id="resetLink">恢复示例数据</a>
+</footer>
+
+<!-- 隐藏文件输入 -->
+<input type="file" id="imgInput" accept="image/*" multiple hidden>
+<input type="file" id="vidInput" accept="video/*" multiple hidden>
+<input type="file" id="avatarInput" accept="image/*" hidden>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+  <div id="lbMedia"></div>
+  <button class="lb-nav lb-next" id="lbNext">›</button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- 个人资料编辑弹窗 -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal">
+    <h3>编辑个人信息</h3>
+    <div class="avatar-preview"><img id="avatarPreview" alt="头像预览"></div>
+    <button class="btn btn-ghost btn-sm" id="avatarPickBtn" style="width:100%">更换头像</button>
+    <div class="field" style="margin-top:16px"><label>姓名</label><input id="f_name"></div>
+    <div class="field"><label>职位 / 头衔</label><input id="f_role"></div>
+    <div class="field"><label>个人简介</label><textarea id="f_bio"></textarea></div>
+    <div class="field"><label>邮箱</label><input id="f_email"></div>
+    <div class="field"><label>电话</label><input id="f_phone"></div>
+    <div class="field"><label>所在地</label><input id="f_location"></div>
+    <div class="field"><label>个人网站</label><input id="f_website"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="profileCancel">取消</button>
+      <button class="btn btn-primary" id="profileSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 履历编辑弹窗 -->
+<div class="modal-overlay" id="expModal">
+  <div class="modal">
+    <h3 id="expModalTitle">添加履历</h3>
+    <div class="field"><label>公司 / 机构</label><input id="e_company"></div>
+    <div class="field"><label>职位</label><input id="e_role"></div>
+    <div class="field"><label>开始时间（如 2021.03）</label><input id="e_start"></div>
+    <div class="field"><label>结束时间（如 2023.06，进行中填「至今」）</label><input id="e_end"></div>
+    <div class="field"><label>工作内容</label><textarea id="e_desc"></textarea></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="expCancel">取消</button>
+      <button class="btn btn-primary" id="expSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 作品信息编辑弹窗 -->
+<div class="modal-overlay" id="metaModal">
+  <div class="modal">
+    <h3 id="metaModalTitle">编辑作品信息</h3>
+    <div class="field"><label>标题</label><input id="m_title"></div>
+    <div class="field"><label>描述</label><textarea id="m_desc"></textarea></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="metaCancel">取消</button>
+      <button class="btn btn-primary" id="metaSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ================= IndexedDB ================= */
+let db = null;
+const urlRegistry = new Map();
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const req = indexedDB.open('personal-portfolio-db', 1);
+    req.onupgradeneeded = (e)=>{
+      const d = e.target.result;
+      if(!d.objectStoreNames.contains('profile')) d.createObjectStore('profile',{keyPath:'key'});
+      if(!d.objectStoreNames.contains('experience')) d.createObjectStore('experience',{keyPath:'id',autoIncrement:true});
+      if(!d.objectStoreNames.contains('images')) d.createObjectStore('images',{keyPath:'id',autoIncrement:true});
+      if(!d.objectStoreNames.contains('videos')) d.createObjectStore('videos',{keyPath:'id',autoIncrement:true});
+    };
+    req.onsuccess = ()=> resolve(req.result);
+    req.onerror = ()=> reject(req.error);
+  });
+}
+function idbGetAll(store){
+  return new Promise((res,rej)=>{
+    const r = db.transaction(store).objectStore(store).getAll();
+    r.onsuccess = ()=> res(r.result);
+    r.onerror = ()=> rej(r.error);
+  });
+}
+function idbGet(store,key){
+  return new Promise((res,rej)=>{
+    const r = db.transaction(store).objectStore(store).get(key);
+    r.onsuccess = ()=> res(r.result);
+    r.onerror = ()=> rej(r.error);
+  });
+}
+function idbPut(store,value){
+  return new Promise((res,rej)=>{
+    const r = db.transaction(store,'readwrite').objectStore(store).put(value);
+    r.onsuccess = ()=> res(r.result);
+    r.onerror = ()=> rej(r.error);
+  });
+}
+function idbDel(store,key){
+  return new Promise((res,rej)=>{
+    const r = db.transaction(store,'readwrite').objectStore(store).delete(key);
+    r.onsuccess = ()=> res();
+    r.onerror = ()=> rej(r.error);
+  });
+}
+function idbClear(store){
+  return new Promise((res,rej)=>{
+    const r = db.transaction(store,'readwrite').objectStore(store).clear();
+    r.onsuccess = ()=> res();
+    r.onerror = ()=> rej(r.error);
+  });
+}
+
+/* ================= 占位内容 ================= */
+function svgBlob(text, c1, c2){
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0%" stop-color="'+c1+'"/><stop offset="100%" stop-color="'+c2+'"/>' +
+    '</linearGradient></defs>' +
+    '<rect width="900" height="640" fill="url(#g)"/>' +
+    '<circle cx="450" cy="300" r="180" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>' +
+    '<text x="450" y="308" fill="rgba(255,255,255,.95)" font-family="system-ui,sans-serif" font-size="44" font-weight="700" text-anchor="middle">'+text+'</text>' +
+    '</svg>';
+  return new Blob([svg], {type:'image/svg+xml'});
+}
+function defaultAvatarBlob(initial){
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">' +
+    '<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0%" stop-color="#6d7cff"/><stop offset="100%" stop-color="#39d0c8"/></linearGradient></defs>' +
+    '<rect width="300" height="300" fill="url(#a)"/>' +
+    '<text x="150" y="178" fill="#fff" font-family="system-ui,sans-serif" font-size="120" font-weight="700" text-anchor="middle">'+initial+'</text>' +
+    '</svg>';
+  return new Blob([svg], {type:'image/svg+xml'});
+}
+async function generateSampleVideo(){
+  try{
+    if(!('MediaRecorder' in window)) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1280; canvas.height = 720;
+    const ctx = canvas.getContext('2d');
+    if(!canvas.captureStream) return null;
+    const mime = ['video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m));
+    if(!mime) return null;
+    const stream = canvas.captureStream(30);
+    const rec = new MediaRecorder(stream, {mimeType:mime});
+    const chunks = [];
+    rec.ondataavailable = e=>{ if(e.data && e.data.size) chunks.push(e.data); };
+    const stopped = new Promise(res=>{ rec.onstop = res; });
+    rec.start();
+    const dur = 3000, start = performance.now();
+    await new Promise(resolve=>{
+      function draw(t){
+        const el = t - start;
+        if(el >= dur){ rec.stop(); resolve(); return; }
+        const hue = (el / dur) * 360;
+        const g = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+        g.addColorStop(0, 'hsl('+hue+',60%,42%)');
+        g.addColorStop(1, 'hsl('+((hue+140)%360)+',60%,30%)');
+        ctx.fillStyle = g; ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = 'rgba(255,255,255,.92)';
+        ctx.font = 'bold 56px system-ui, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('示例视频 · 上传你的作品', canvas.width/2, canvas.height/2);
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    });
+    await stopped;
+    if(!chunks.length) return null;
+    return new Blob(chunks, {type:mime});
+  }catch(e){ return null; }
+}
+
+async function seedIfEmpty(){
+  const profile = await idbGet('profile','main');
+  if(profile) return;
+  await idbPut('profile', {
+    key:'main', name:'林晨', role:'视觉设计师 · 摄影师',
+    bio:'热爱用镜头与设计记录世界，专注品牌视觉、人像摄影与短视频创作。\n相信好的作品源于对生活的敏锐观察。',
+    email:'hello@example.com', phone:'138-0000-0000',
+    location:'中国 · 上海', website:'https://example.com'
+  });
+  const exps = [
+    {company:'光合创意设计公司', role:'高级视觉设计师', start:'2021.03', end:'至今',
+     desc:'负责品牌视觉体系搭建与落地，主导多个年度 campaign 的主视觉与物料设计，带领 3 人小组完成项目交付。'},
+    {company:'星云科技', role:'UI/UX 设计师', start:'2018.07', end:'2021.02',
+     desc:'负责移动端 App 界面与交互设计，推动设计系统组件化，提升团队协作效率约 40%。'},
+    {company:'自由职业', role:'独立摄影师', start:'2016.01', end:'2018.06',
+     desc:'从事人像、活动与商业摄影，累计服务客户 50+，作品多次被本地媒体选用。'}
+  ];
+  for(const e of exps) await idbPut('experience', e);
+
+  const imgs = [
+    ['山间晨雾','清晨山谷中的薄雾与晨光','#5b7bd5','#39d0c8'],
+    ['城市夜景','华灯初上的城市天际线','#7b5bd5','#ff7db1'],
+    ['街头一瞬','老城区街角的日常光影','#d55b7b','#ffb26b'],
+    ['人像写真','逆光下的自然情绪人像','#2b9bd5','#7bffb2'],
+    ['静物小品','午后窗边的静物与阴影','#d5a55b','#7b7bd5'],
+    ['航拍海岸','俯瞰蜿蜒的海岸线','#2bd5b2','#5b7bd5']
+  ];
+  for(const [t,d,c1,c2] of imgs){
+    await idbPut('images', {title:t, description:d, blob:svgBlob(t,c1,c2), mime:'image/svg+xml', createdAt:Date.now()});
+  }
+  // 后台生成示例视频
+  generateSampleVideo().then(async blob=>{
+    if(!blob) return;
+    const vids = await idbGetAll('videos');
+    if(vids.length === 0){
+      await idbPut('videos', {title:'示例视频', description:'这是一段自动生成的占位视频，上传你的作品替换它吧。', blob, mime:blob.type, createdAt:Date.now()});
+      renderVideos();
+    }
+  });
+}
+
+/* ================= URL 管理 ================= */
+function setUrl(key, blob){
+  if(urlRegistry.has(key)) URL.revokeObjectURL(urlRegistry.get(key));
+  const url = URL.createObjectURL(blob);
+  urlRegistry.set(key, url);
+  return url;
+}
+function revokePrefix(prefix){
+  for(const [k,v] of urlRegistry){
+    if(k.startsWith(prefix)) URL.revokeObjectURL(v);
+  }
+}
+
+/* ================= 工具 ================= */
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+let toastTimer=null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+function openModal(id){ $('#'+id).classList.add('open'); }
+function closeModal(id){ $('#'+id).classList.remove('open'); }
+
+/* ================= 渲染 ================= */
+async function renderProfile(){
+  const p = await idbGet('profile','main');
+  if(!p) return;
+  const root = $('#profileRoot');
+  const avatarUrl = p.avatar ? setUrl('avatar', p.avatar) : setUrl('avatar', defaultAvatarBlob((p.name||'?').trim().charAt(0)||'?'));
+  const chips = [];
+  if(p.email) chips.push('<a class="chip" href="mailto:'+esc(p.email)+'"><span class="ico">✉</span>'+esc(p.email)+'</a>');
+  if(p.phone) chips.push('<span class="chip"><span class="ico">☎</span>'+esc(p.phone)+'</span>');
+  if(p.location) chips.push('<span class="chip"><span class="ico">📍</span>'+esc(p.location)+'</span>');
+  if(p.website) chips.push('<a class="chip" href="'+esc(p.website)+'" target="_blank" rel="noopener"><span class="ico">🌐</span>'+esc(p.website)+'</a>');
+
+  root.innerHTML =
+    '<div class="avatar-wrap">' +
+      '<img class="avatar" src="'+avatarUrl+'" alt="头像">' +
+      '<button class="avatar-edit" id="avatarEditBtn" title="更换头像">✎</button>' +
+    '</div>' +
+    '<div class="hero-info">' +
+      '<h1>'+esc(p.name)+'</h1>' +
+      '<div class="role">'+esc(p.role)+'</div>' +
+      '<p class="bio">'+esc(p.bio)+'</p>' +
+      '<div class="contact">'+chips.join('')+'</div>' +
+      '<div class="hero-actions">' +
+        '<button class="btn btn-primary" id="editProfileBtn">✎ 编辑资料</button>' +
+      '</div>' +
+    '</div>';
+  $('#editProfileBtn').onclick = ()=> openProfileModal(p);
+  $('#avatarEditBtn').onclick = ()=> $('#avatarInput').click();
+}
+
+async function renderExperience(){
+  const list = await idbGetAll('experience');
+  list.sort((a,b)=> String(b.start).localeCompare(String(a.start)));
+  const root = $('#expRoot');
+  if(!list.length){
+    root.innerHTML = '<div class="empty-state"><div class="big">📄</div>还没有履历，点击上方按钮添加。</div>';
+    return;
+  }
+  root.innerHTML = list.map(e=>{
+    const current = /至今|现在|present/i.test(e.end||'');
+    return '<div class="exp-item">' +
+      '<div class="exp-card">' +
+        '<div class="exp-top">' +
+          '<div><div class="exp-company">'+esc(e.company)+'</div><div class="exp-role">'+esc(e.role)+'</div></div>' +
+          '<div class="exp-date'+(current?' badge-current':'')+'">'+esc(e.start)+' — '+esc(e.end)+'</div>' +
+        '</div>' +
+        '<div class="exp-desc">'+esc(e.description)+'</div>' +
+        '<div class="exp-actions">' +
+          '<button class="btn btn-ghost btn-sm" data-edit="'+e.id+'">编辑</button>' +
+          '<button class="btn btn-danger btn-sm" data-del="'+e.id+'">删除</button>' +
+        '</div>' +
+      '</div></div>';
+  }).join('');
+  root.querySelectorAll('[data-edit]').forEach(b=> b.onclick=()=>openExpModal(b.dataset.edit));
+  root.querySelectorAll('[data-del]').forEach(b=> b.onclick=()=>{
+    if(confirm('确定删除这条履历？')){ idbDel('experience', +b.dataset.del).then(()=>{ renderExperience(); toast('已删除'); }); }
+  });
+}
+
+async function renderImages(){
+  revokePrefix('img-');
+  const list = await idbGetAll('images');
+  list.sort((a,b)=> (b.createdAt||0)-(a.createdAt||0));
+  const root = $('#imgRoot');
+  if(!list.length){
+    root.innerHTML = '<div class="empty-state"><div class="big">🖼️</div>还没有图片作品，点击上方按钮上传。</div>';
+    return;
+  }
+  root.innerHTML = list.map(it=>{
+    const url = setUrl('img-'+it.id, it.blob);
+    return '<div class="work-card" data-view="'+it.id+'">' +
+      '<img class="work-thumb" src="'+url+'" alt="'+esc(it.title)+'">' +
+      '<div class="work-body">' +
+        '<div class="work-title">'+esc(it.title)+'</div>' +
+        '<div class="work-desc">'+esc(it.description)+'</div>' +
+        '<div class="work-actions">' +
+          '<button class="btn btn-ghost btn-sm" data-edit="'+it.id+'">编辑</button>' +
+          '<button class="btn btn-danger btn-sm" data-del="'+it.id+'">删除</button>' +
+        '</div>' +
+      '</div></div>';
+  }).join('');
+  root.querySelectorAll('[data-view]').forEach(c=>{
+    c.addEventListener('click', e=>{ if(e.target.closest('button')) return; openLightbox('images', +c.dataset.view); });
+  });
+  root.querySelectorAll('[data-edit]').forEach(b=> b.onclick=()=>openMetaModal('images', +b.dataset.edit));
+  root.querySelectorAll('[data-del]').forEach(b=> b.onclick=()=>{
+    if(confirm('确定删除这张图片？')){ idbDel('images', +b.dataset.del).then(()=>{ renderImages(); toast('已删除'); }); }
+  });
+}
+
+async function renderVideos(){
+  revokePrefix('vid-');
+  const list = await idbGetAll('videos');
+  list.sort((a,b)=> (b.createdAt||0)-(a.createdAt||0));
+  const root = $('#vidRoot');
+  if(!list.length){
+    root.innerHTML = '<div class="empty-state"><div class="big">🎬</div>还没有视频作品，点击上方按钮上传。</div>';
+    return;
+  }
+  root.innerHTML = list.map(it=>{
+    const url = setUrl('vid-'+it.id, it.blob);
+    return '<div class="work-card">' +
+      '<video class="work-thumb" src="'+url+'" preload="metadata" controls playsinline></video>' +
+      '<div class="work-body">' +
+        '<div class="work-title">'+esc(it.title)+'</div>' +
+        '<div class="work-desc">'+esc(it.description)+'</div>' +
+        '<div class="work-actions">' +
+          '<button class="btn btn-ghost btn-sm" data-edit="'+it.id+'">编辑</button>' +
+          '<button class="btn btn-danger btn-sm" data-del="'+it.id+'">删除</button>' +
+        '</div>' +
+      '</div></div>';
+  }).join('');
+  root.querySelectorAll('[data-edit]').forEach(b=> b.onclick=()=>openMetaModal('videos', +b.dataset.edit));
+  root.querySelectorAll('[data-del]').forEach(b=> b.onclick=()=>{
+    if(confirm('确定删除这个视频？')){ idbDel('videos', +b.dataset.del).then(()=>{ renderVideos(); toast('已删除'); }); }
+  });
+}
+
+/* ================= 弹窗逻辑 ================= */
+let avatarBlob = null;
+function openProfileModal(p){
+  $('#avatarPreview').src = p.avatar ? URL.createObjectURL(p.avatar) : URL.createObjectURL(defaultAvatarBlob((p.name||'?').charAt(0)||'?'));
+  avatarBlob = p.avatar || null;
+  $('#f_name').value = p.name||''; $('#f_role').value = p.role||''; $('#f_bio').value = p.bio||'';
+  $('#f_email').value = p.email||''; $('#f_phone').value = p.phone||''; $('#f_location').value = p.location||''; $('#f_website').value = p.website||'';
+  openModal('profileModal');
+}
+$('#profileSave').onclick = async ()=>{
+  const p = await idbGet('profile','main') || {key:'main'};
+  p.name = $('#f_name').value.trim(); p.role = $('#f_role').value.trim(); p.bio = $('#f_bio').value.trim();
+  p.email = $('#f_email').value.trim(); p.phone = $('#f_phone').value.trim();
+  p.location = $('#f_location').value.trim(); p.website = $('#f_website').value.trim();
+  if(avatarBlob) p.avatar = avatarBlob;
+  await idbPut('profile', p);
+  closeModal('profileModal'); renderProfile(); toast('资料已保存');
+};
+
+let expEditingId = null;
+function openExpModal(id){
+  expEditingId = id||null;
+  $('#expModalTitle').textContent = id ? '编辑履历' : '添加履历';
+  if(id){
+    idbGet('experience', id).then(e=>{
+      $('#e_company').value=e.company||''; $('#e_role').value=e.role||''; $('#e_start').value=e.start||'';
+      $('#e_end').value=e.end||''; $('#e_desc').value=e.description||'';
+    });
+  }else{
+    $('#e_company').value=''; $('#e_role').value=''; $('#e_start').value=''; $('#e_end').value=''; $('#e_desc').value='';
+  }
+  openModal('expModal');
+}
+$('#expSave').onclick = async ()=>{
+  const company = $('#e_company').value.trim();
+  if(!company){ toast('请填写公司 / 机构名称'); return; }
+  const data = { company, role:$('#e_role').value.trim(), start:$('#e_start').value.trim(),
+    end:$('#e_end').value.trim(), description:$('#e_desc').value.trim() };
+  if(expEditingId){ data.id = expEditingId; await idbPut('experience', data); }
+  else await idbPut('experience', data);
+  closeModal('expModal'); renderExperience(); toast(expEditingId?'已更新':'已添加');
+};
+
+let metaEditing = {type:null, id:null};
+function openMetaModal(type, id){
+  metaEditing = {type, id};
+  $('#metaModalTitle').textContent = '编辑作品信息';
+  idbGet(type, id).then(it=>{ $('#m_title').value = it.title||''; $('#m_desc').value = it.description||''; });
+  openModal('metaModal');
+}
+$('#metaSave').onclick = async ()=>{
+  const {type,id} = metaEditing;
+  const it = await idbGet(type, id);
+  it.title = $('#m_title').value.trim(); it.description = $('#m_desc').value.trim();
+  await idbPut(type, it);
+  closeModal('metaModal');
+  type==='images' ? renderImages() : renderVideos();
+  toast('已更新');
+};
+
+/* ================= 上传 ================= */
+async function addImages(files){
+  for(const f of files){
+    if(!f.type.startsWith('image/')) continue;
+    await idbPut('images', { title:f.name.replace(/\.[^.]+$/,''), description:'', blob:f, mime:f.type, createdAt:Date.now() });
+  }
+  renderImages(); toast('图片已上传');
+}
+async function addVideos(files){
+  for(const f of files){
+    if(!f.type.startsWith('video/')) continue;
+    await idbPut('videos', { title:f.name.replace(/\.[^.]+$/,''), description:'', blob:f, mime:f.type, createdAt:Date.now() });
+  }
+  renderVideos(); toast('视频已上传');
+}
+
+/* ================= 灯箱 ================= */
+let lbList = [], lbIndex = 0, lbType = null;
+function openLightbox(type, id){
+  idbGetAll(type).then(list=>{
+    list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    lbType = type; lbList = list;
+    lbIndex = list.findIndex(x=>x.id===id);
+    showLightbox();
+    $('#lightbox').classList.add('open');
+  });
+}
+function showLightbox(){
+  const it = lbList[lbIndex];
+  if(!it) return;
+  revokePrefix('lb-');
+  const url = setUrl('lb-media', it.blob);
+  const media = lbType==='videos' ? '<video src="'+url+'" controls autoplay playsinline></video>' : '<img src="'+url+'" alt="'+esc(it.title)+'">';
+  $('#lbMedia').innerHTML = media;
+  $('#lbCaption').innerHTML = '<strong>'+esc(it.title)+'</strong>'+(it.description?' — '+esc(it.description):'');
+}
+function lbMove(d){
+  lbIndex = (lbIndex + d + lbList.length) % lbList.length;
+  showLightbox();
+}
+
+/* ================= 事件绑定 ================= */
+function bind(){
+  $('#addExpBtn').onclick = ()=> openExpModal(null);
+  $('#addImgBtn').onclick = ()=> $('#imgInput').click();
+  $('#addVidBtn').onclick = ()=> $('#vidInput').click();
+  $('#avatarPickBtn').onclick = ()=> $('#avatarInput').click();
+
+  $('#imgInput').onchange = e=>{ addImages([...e.target.files]); e.target.value=''; };
+  $('#vidInput').onchange = e=>{ addVideos([...e.target.files]); e.target.value=''; };
+  $('#avatarInput').onchange = e=>{
+    const f = e.target.files[0]; if(!f) return;
+    avatarBlob = f; $('#avatarPreview').src = URL.createObjectURL(f);
+  };
+
+  // 拖拽上传
+  const dropImg = $('#imgRoot'), dropVid = $('#vidRoot');
+  [['images', dropImg], ['videos', dropVid]].forEach(([type, el])=>{
+    ['dragover','dragenter'].forEach(ev=> el.addEventListener(ev, e=>{ e.preventDefault(); el.style.outline='2px dashed var(--accent)'; }));
+    ['dragleave','drop'].forEach(ev=> el.addEventListener(ev, e=>{ e.preventDefault(); el.style.outline=''; }));
+    el.addEventListener('drop', e=>{
+      const files = [...e.dataTransfer.files];
+      if(type==='images') addImages(files); else addVideos(files);
+    });
+  });
+
+  // 弹窗关闭
+  $('#profileCancel').onclick = ()=> closeModal('profileModal');
+  $('#expCancel').onclick = ()=> closeModal('expModal');
+  $('#metaCancel').onclick = ()=> closeModal('metaModal');
+  document.querySelectorAll('.modal-overlay').forEach(o=> o.addEventListener('click', e=>{ if(e.target===o) o.classList.remove('open'); }));
+
+  // 灯箱
+  $('#lbClose').onclick = ()=> $('#lightbox').classList.remove('open');
+  $('#lbPrev').onclick = ()=> lbMove(-1);
+  $('#lbNext').onclick = ()=> lbMove(1);
+  document.addEventListener('keydown', e=>{
+    if(!$('#lightbox').classList.contains('open')) return;
+    if(e.key==='Escape') $('#lightbox').classList.remove('open');
+    if(e.key==='ArrowLeft') lbMove(-1);
+    if(e.key==='ArrowRight') lbMove(1);
+  });
+
+  // 恢复示例数据
+  $('#resetLink').onclick = async ()=>{
+    if(!confirm('确定恢复示例数据？当前已填写和上传的所有内容都会被清空。')) return;
+    await idbClear('profile'); await idbClear('experience'); await idbClear('images'); await idbClear('videos');
+    await seedIfEmpty(); renderAll(); toast('已恢复示例数据');
+  };
+
+  // 导航滚动高亮
+  const secs = ['profile','experience','gallery','videos'];
+  const links = document.querySelectorAll('#menu a');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        links.forEach(l=> l.classList.toggle('active', l.dataset.sec===en.target.id));
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=> io.observe(document.getElementById(s)));
+}
+
+function renderAll(){ renderProfile(); renderExperience(); renderImages(); renderVideos(); }
+
+/* ================= 初始化 ================= */
+async function init(){
+  try{
+    db = await openDB();
+    await seedIfEmpty();
+    renderAll();
+    bind();
+  }catch(err){
+    console.error(err);
+    document.body.insertAdjacentHTML('beforeend',
+      '<div style="padding:20px;text-align:center;color:#ff7d7d">初始化失败：'+esc(err.message)+'。请确认浏览器支持 IndexedDB。</div>');
+  }
+}
+init();
+</script>
+</body>
+</html>
